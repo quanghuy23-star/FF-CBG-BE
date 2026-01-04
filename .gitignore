@@ -1,0 +1,95 @@
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio directories
+.vs/
+.vs/*
+
+# Build results
+bin/
+obj/
+
+# Backup & generated files
+*.backup
+*.log
+*.ncb
+*.aps
+*.pch
+*.pdb
+*.pidb
+*.svclog
+*.sdf
+*.dbmdl
+*.dbproj.schemaview
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Rider
+.idea/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# DotCover
+*.dotCover
+
+# Visual Studio Code
+.vscode/
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*.DS_Store
+Thumbs.db
+
+# Azure Functions
+.local.settings.json
+
+# Entity Framework
+*.efmodel
+
+# === PHẦN ĐÃ SỬA VÀ BỔ SUNG ===
+
+# Node.js
+# Bỏ qua TẤT CẢ thư mục node_modules
+**/node_modules
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Bỏ qua các file môi trường
+# Đây là các file chứa bí mật (API keys, connection strings)
+.env
+.env.local
+
+# Bỏ qua các file cài đặt local của .NET
+# Bạn nên đặt connection string local của mình ở đây
+**/appsettings.Development.json
