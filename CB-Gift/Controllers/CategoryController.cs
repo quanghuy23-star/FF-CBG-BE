@@ -7,7 +7,6 @@ namespace CB_Gift.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoryService _categoryService;
@@ -80,7 +79,6 @@ namespace CB_Gift.Controllers
 
         // POST: api/Categories
         [HttpPost]
-        [Authorize(Roles = "Manager")]
         public async Task<IActionResult> CreateCategory([FromBody] CreateCategoryDto createCategoryDto)
         {
             if (!ModelState.IsValid)

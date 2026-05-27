@@ -44,10 +44,6 @@ namespace CB_Gift.Services
         }
 
 
-
-        // ----------------------------------------------------------------------
-        // ✅ TRIỂN KHAI PHƯƠNG THỨC HỖ TRỢ PHÂN TRANG (ĐÃ SỬA LỖI biên dịch)
-        // ----------------------------------------------------------------------
         public async Task<(List<OrderWithDetailsDto> Orders, int TotalCount)> GetFilteredAndPagedOrdersForSellerAsync(
             string sellerUserId,
             string? status,
@@ -69,7 +65,6 @@ namespace CB_Gift.Services
 
             // 1. Lọc theo Status
             if (!string.IsNullOrEmpty(status))
-                // ✅ Logic MỚI: Cho phép lọc theo NameVi HOẶC Code
                 query = query.Where(o =>
                     o.StatusOrderNavigation.NameVi == status ||
                     o.StatusOrderNavigation.Code == status
@@ -84,8 +79,6 @@ namespace CB_Gift.Services
                     (o.OrderCode != null && o.OrderCode.ToLower().Contains(term)) ||
                     // Tìm kiếm theo Customer Name
                     (o.EndCustomer != null && o.EndCustomer.Name.ToLower().Contains(term))
-                // ❌ Loại bỏ phần tìm kiếm theo Product Variant Name để tránh lỗi biên dịch:
-                // o.OrderDetails.Any(od => od.ProductVariant != null && od.ProductVariant.VariantName.ToLower().Contains(term))
                 );
             }
 
@@ -128,9 +121,6 @@ namespace CB_Gift.Services
             return (orders, totalCount);
         }
 
-        // ----------------------------------------------------------------------
-        // Giữ nguyên các phương thức khác
-        // ----------------------------------------------------------------------
 
         public async Task<List<OrderWithDetailsDto>> GetAllOrders()
         {

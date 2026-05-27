@@ -233,8 +233,8 @@ builder.Services.AddScoped<PaymentGatewayFactory>();
 builder.Services.AddScoped<VnPayHelper>();
 builder.Services.AddScoped<ILocationService, GhnLocationService>();
 builder.Services.AddScoped<IGhnPrintService, GhnPrintService>();
-builder.Services.AddSingleton<NotificationHub>();
-builder.Services.AddScoped<OrderFactory>();
+builder.Services.AddSingleton<NotificationHub>(); // tồn tại suốt vòng đời ứng dụng
+builder.Services.AddScoped<OrderFactory>();       // tồn tại trong 1 HTTP request
 builder.Services.AddScoped<ReferenceDataCache>();
 builder.Services.AddScoped<IValidator<OrderImportRowDto>, OrderImportRowValidator>();
 builder.Services.AddScoped<IReportService, ReportService>();
